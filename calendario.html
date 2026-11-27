@@ -890,11 +890,10 @@ flamesRef.once("value").then(snapshot => {
         button.type = "button";
 
         button.innerHTML =
-          `<span>${number}</span>
-           <span class="flame-dot">
-           ${countForDate(date)>0?"🔥":""}
-           </span>`;
-
+       `<span>${number}</span>
+       <span class="flame-dot">
+       ${countForDate(date)>0?"🔥 "+countForDate(date):""}
+       </span>`;
 
         if(date.toDateString()===today.toDateString()){
           button.classList.add("today");
