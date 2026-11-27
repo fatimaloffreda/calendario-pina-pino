@@ -1,0 +1,151 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  font-family: "Baskerville Old Face", Baskerville, serif;
+}
+
+/* SFONDO DINAMICO */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+
+  background: linear-gradient(
+    125deg,
+    #f6a45e,
+    #b8d69c,
+    #ed9852,
+    #a6c88c,
+    #f5b477
+  );
+
+  background-size: 400% 400%;
+  animation: backgroundMove 18s ease infinite;
+}
+
+@keyframes backgroundMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* FOTOGRAFIE */
+
+#floatingPhotos {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.falling-photo {
+  position: absolute;
+  top: -220px;
+
+  object-fit: cover;
+
+  /* Effetto Polaroid */
+  padding: 6px;
+  padding-bottom: 18px;
+  background: #cecabe;
+
+  box-shadow:
+    0 4px 8px #00000025,
+    0 10px 22px #00000020;
+
+  border: none;
+
+  animation: falling linear infinite;
+}
+
+@keyframes falling {
+  0% {
+    transform: translateY(-180px) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+
+/* CONTENUTO CENTRALE */
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 24px;
+  text-align: center;
+}
+
+h1 {
+  font-family: "Baskerville Old Face", Baskerville, serif;
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: normal;
+  color: #000000;
+  text-shadow: 0 2px 8px #ffffff50;
+}
+
+/* PULSANTI */
+
+.login-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.login-button {
+  width: 145px;
+  padding: 16px 25px;
+  border: none;
+  border-radius: 18px;
+
+  font-family: "Baskerville Old Face", Baskerville, serif;
+  font-size: 24px;
+
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.login-button:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 8px 20px #00000025;
+}
+
+.pina {
+  background: #c8e4ae;
+  color: #385638;
+}
+
+.pino {
+  background: #ffd0a1;
+  color: #80502e;
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    gap: 35px;
+  }
+
+  .login-buttons {
+    gap: 15px;
+  }
+
+  .login-button {
+    width: 125px;
+    font-size: 21px;
+  }
+}
