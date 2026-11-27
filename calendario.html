@@ -747,17 +747,26 @@ photo.src = image;
     // ARCHIVIO LOCALE TEMPORANEO
     // In seguito verrà collegato a Firebase RTDB.
 
-    const STORAGE_KEY = "pinaPinoFlames_v1";
+   let flameData = {};
+let firebaseReady = false;
 
-    let flameData = {};
+flamesRef.once("value").then(snapshot => {
+  if (!snapshot.exists()) {
+    flamesRef.set({});
+  }
+}).then(() => {
+  flamesRef.on("value", snapshot => {
+    flameData = snapshot.val() || {};
+    firebaseReady = true;
 
-    try {
-      flameData = JSON.parse(
-        localStorage.getItem(STORAGE_KEY) || "{}"
-      );
-    } catch(e) {
-      flameData = {};
-    }
+    updateCounter();
+    renderCalendar();
+    renderArchive();
+  });
+}).catch(error => {
+  console.error("Errore Firebase:", error);
+  alert("Non riesco a collegarmi al calendario condiviso.");
+});
 
 
     // FORMATTAZIONE DATE
@@ -809,12 +818,11 @@ photo.src = image;
 
     // SALVATAGGIO
 
-    function saveData(){
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(flameData)
-      );
-    }
+   function saveData(){
+  if (!firebaseReady) return;
+
+  flamesRef.set(flameData);
+}
 
 
     // AGGIORNAMENTO CONTATORE
@@ -932,31 +940,23 @@ photo.src = image;
 
     // AGGIUNTA E RIMOZIONE FIAMME
 
-    function changeFlames(amount){
+   function changeFlames(amount){
 
-      if(!selectedDay)return;
+  if(!selectedDay || !firebaseReady)return;
 
-      const key = dateKey(selectedDay);
+  const key = dateKey(selectedDay);
 
-      const next = countForDate(selectedDay)+amount;
+  flamesRef.child(key).transaction(current => {
+    const next = (Number(current) || 0) + amount;
 
-      if(next<0)return;
+    if(next < 0)return;
 
-      if(next===0){
-        delete flameData[key];
-      }else{
-        flameData[key]=next;
-      }
+    if(next === 0)return null;
 
-      saveData();
+    return next;
+  });
 
-      updateCounter();
-
-      renderCalendar();
-
-      renderArchive();
-
-    }
+}
 
 
     addButton.addEventListener(
