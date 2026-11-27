@@ -83,28 +83,24 @@
   flex:1;
   display:flex;
   flex-direction:column;
-  background:rgba(255,253,248,0.68);
+  background:rgba(255,253,248,0.94);
   border-radius:20px;
   padding:17px 12px;
   box-shadow:0 5px 20px #0000000c;
   min-height:430px;
 }
 
-/* TESTI DEL CALENDARIO */
-
+/* TESTI NERI E LEGGIBILI */
 .calendar,
 .calendar * {
-  color: #000000;
+  color: #000000 !important;
   text-shadow: 0 1px 3px rgba(255,255,255,0.85);
 }
 
-/* Mantiene bianche le scritte del giorno selezionato */
-.day.selected {
-  color: #ffffff;
-}
-
-.day.selected span {
-  color: #ffffff;
+/* GIORNO SELEZIONATO */
+.calendar .day.selected,
+.calendar .day.selected span {
+  color: #ffffff !important;
 }
     
     .month-header{
