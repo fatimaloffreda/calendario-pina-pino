@@ -21,12 +21,12 @@
     }
 
     body{
-      font-family:Georgia,serif;
-      background:#e7eddf;
-      color:var(--ink);
-      min-height:100vh;
-      min-height:100dvh;
-    }
+  font-family:Georgia,serif;
+  background:#486347;
+  color:#000000;
+  min-height:100vh;
+  min-height:100dvh;
+   }
 
     button{font:inherit}
 
@@ -65,7 +65,7 @@
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center;
+  object-position: var(--photo-position, center);
 }
     header{
       display:flex;
@@ -75,12 +75,12 @@
     }
 
     .back{
-      color:var(--green-dark);
-      text-decoration:none;
-      font-size:14px;
+  color:#000000;
+  text-decoration:none;
+  font-size:14px;
     }
-
-    .user{color:#64765a;font-size:13px}
+    
+    .user{color:#000000;font-size:13px}
 
     .menu-button{
       border:0;
@@ -101,6 +101,7 @@
     .heading h1{
       font-size:clamp(25px,6vw,35px);
       font-weight:normal;
+      color:#000000;
     }
 
     /* CALENDARIO */
@@ -712,12 +713,28 @@ function updateMonthBackground() {
   const image = monthBackgrounds[month];
   const colors = monthColors[month];
 
+  const photoPositions = [
+  "center",       // Gennaio - invariato
+  "50% 100%",     // Febbraio - taglia la metà superiore
+  "center",       // Marzo - invariato
+  "center",       // Aprile - invariato
+  "50% 60%",      // Maggio - poco taglio sopra
+  "50% 60%",      // Giugno - poco taglio sopra
+  "center",       // Luglio - invariato
+  "center",       // Agosto - invariato
+  "50% 100%",     // Settembre - taglia quasi metà sopra
+  "50% 50%",      // Ottobre - leggero ritaglio sopra e sotto
+  "center",       // Novembre - invariato
+  "center"        // Dicembre - invariato
+];
+
   document.documentElement.style.setProperty("--calendar-color", colors[0]);
   document.documentElement.style.setProperty("--accent-color", colors[1]);
   document.documentElement.style.setProperty("--accent-soft", colors[2]);
 
-  document.getElementById("monthPhoto").src = image;
-}
+  const photo = document.getElementById("monthPhoto");
+photo.src = image;
+photo.style.objectPosition = photoPositions[month];
 
 
     // ARCHIVIO LOCALE TEMPORANEO
