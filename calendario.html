@@ -715,20 +715,6 @@ function updateMonthBackground() {
   const image = monthBackgrounds[month];
   const colors = monthColors[month];
 
- const photoPositions = [
-  "50% 50%",  // Gennaio
-  "50% 100%", // Febbraio
-  "50% 50%",  // Marzo
-  "50% 50%",  // Aprile
-  "50% 60%",  // Maggio
-  "50% 60%",  // Giugno
-  "50% 50%",  // Luglio
-  "50% 50%",  // Agosto
-  "50% 100%", // Settembre
-  "50% 50%",  // Ottobre
-  "50% 50%",  // Novembre
-  "50% 50%"   // Dicembre
-];
 
   document.documentElement.style.setProperty("--calendar-color", colors[0]);
   document.documentElement.style.setProperty("--accent-color", colors[1]);
@@ -736,7 +722,6 @@ function updateMonthBackground() {
 
   const photo = document.getElementById("monthPhoto");
 photo.src = image;
-photo.style.objectPosition = photoPositions[month];
    }
 
 
