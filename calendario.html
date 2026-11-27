@@ -80,16 +80,33 @@
     /* CALENDARIO */
 
     .calendar{
-      flex:1;
-      display:flex;
-      flex-direction:column;
-      background:rgba(255,253,248,0.82);
-      border-radius:20px;
-      padding:17px 12px;
-      box-shadow:0 5px 20px #0000000c;
-      min-height:430px;
-    }
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  background:rgba(255,253,248,0.68);
+  border-radius:20px;
+  padding:17px 12px;
+  box-shadow:0 5px 20px #0000000c;
+  min-height:430px;
+}
 
+/* TESTI DEL CALENDARIO */
+
+.calendar,
+.calendar * {
+  color: #000000;
+  text-shadow: 0 1px 3px rgba(255,255,255,0.85);
+}
+
+/* Mantiene bianche le scritte del giorno selezionato */
+.day.selected {
+  color: #ffffff;
+}
+
+.day.selected span {
+  color: #ffffff;
+}
+    
     .month-header{
       display:flex;
       align-items:center;
@@ -493,30 +510,7 @@ body::before {
       <h1>Il nostro calendario ♥</h1>
     </section>
 
-    <!-- CONTATORE ANNUALE -->
-
-    <section class="counter" aria-live="polite">
-
-      <div class="counter-copy">
-        <div class="counter-label">
-          TOTALE FIAMME DALL'INIZIO DELL'ANNO
-        </div>
-
-        <div class="counter-number">
-          <span id="annualCount">0</span>
-          <small>🔥</small>
-        </div>
-      </div>
-
-      <div class="counter-actions">
-        <button class="count-btn" id="removeFlame"
-          aria-label="Rimuovi una fiamma" disabled>−</button>
-
-        <button class="count-btn plus" id="addFlame"
-          aria-label="Aggiungi una fiamma" disabled>+</button>
-      </div>
-
-    </section>
+    
 
     <!-- CALENDARIO -->
 
@@ -549,12 +543,33 @@ body::before {
 
       <div class="days" id="daysGrid"></div>
 
-      <div class="day-info">
-        <h3 id="selectedDate">Seleziona un giorno</h3>
+    </section>
+
+<!-- CONTATORE ANNUALE -->
+
+    <section class="counter" aria-live="polite">
+
+      <div class="counter-copy">
+        <div class="counter-label">
+          TOTALE FIAMME DALL'INIZIO DELL'ANNO
+        </div>
+
+        <div class="counter-number">
+          <span id="annualCount">0</span>
+          <small>🔥</small>
+        </div>
+      </div>
+
+      <div class="counter-actions">
+        <button class="count-btn" id="removeFlame"
+          aria-label="Rimuovi una fiamma" disabled>−</button>
+
+        <button class="count-btn plus" id="addFlame"
+          aria-label="Aggiungi una fiamma" disabled>+</button>
       </div>
 
     </section>
-
+    
     <footer>Fatto con ♥ da Pina e Pino</footer>
 
   </main>
@@ -574,7 +589,6 @@ body::before {
     const monthName = document.getElementById("monthName");
     const yearNumber = document.getElementById("yearNumber");
     const daysGrid = document.getElementById("daysGrid");
-    const selectedDate = document.getElementById("selectedDate");
     const annualCount = document.getElementById("annualCount");
 
     const addButton = document.getElementById("addFlame");
@@ -784,9 +798,7 @@ function updateMonthBackground() {
 
           selectedDay = date;
 
-          selectedDate.textContent =
-            dateFormatter.format(date);
-
+         
           updateCounter();
 
           renderCalendar();
@@ -864,8 +876,6 @@ function updateMonthBackground() {
       );
 
       selectedDay = null;
-
-      selectedDate.textContent = "Seleziona un giorno";
 
 
       updateCounter();
